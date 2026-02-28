@@ -24,6 +24,22 @@ The result is hours of time saved per shift, per firefighter.
 
 Open-Source (DPG): Built 100% with open-source tools to be a true Digital Public Good, freely available for any department to adopt and modify.
 
+## 🛠 Prerequisites
+- Python 3.10+
+- `pip` package manager
+- [Ollama](https://ollama.com/) installed and running locally.
+
+## ⚙ Environment Variables
+You should create a `.env` file or export the following variables in your environment before running the system:
+- `OLLAMA_HOST`: Set the address to your Ollama service (default is `http://localhost:11434`)
+- `LOG_LEVEL`: Configures standard logging output (e.g. `INFO`, `DEBUG`)
+
+## 🛡️ Error Handling Guards
+The pipeline includes built-in protective layers to ensure reliability:
+- **Input Validation:** Blocks empty or excessively short text/voice inputs before hitting the LLM.
+- **File Safety:** Verifies template files exist and are accessible before passing them to the PDF generator.
+- **Schema Validation:** Ensure AI output strictly matches configured JSON keys before processing.
+
 ## 🤝 Code of Conduct
 
 We are committed to providing a friendly, safe, and welcoming environment for all. Please see our [Code of Conduct](CODE_OF_CONDUCT.md) for more information.
